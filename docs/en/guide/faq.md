@@ -23,6 +23,7 @@ If the screen is frozen, [export logs](#logs) before shutting down to capture wh
 | “Creation unfinished”, “Start failed” or stuck at startup | [Resume or retry](#boot) |
 | “The graphics driver is too old”, or text with `GPU driver is not supported` | [Identify your card](#gpu-driver) |
 | Black screen, glitches, lag or frozen remote or wake-up display | [Compare views](#graphics) |
+| Recording in OBS shows a black picture | [Change the capture method](#obs) |
 | “Running” but no window | [Show the window](#window) |
 | Silent game | [Check sound](#sound) |
 | Can’t type or game keys do nothing | [Check input](#keyboard) |
@@ -248,7 +249,19 @@ If the line is missing, leave the file alone and [export logs](#logs). Include t
 10. Press Ctrl + S to save.
 11. Click **Start** and repeat the action that caused the glitch.
 
-**Still stuck?** If only some games stutter or look wrong, follow [Set an environment variable](#env) to set `ANDROID_EMU_ASG_AWAKE_SPIN_US` to `0` and try again. If nothing helps, undo your changes and [export logs](#logs). Say whether all of Android is slow or just one game. For crashes in one title, see [game crashes](#arm64-game).
+**Still stuck?** If the window flickers, goes black or looks corrupted but a picture saved with **Screenshot** under ⋮ in the title bar is fine, follow [Set an environment variable](#env) to set `MODAVD_WINDOW_GPU` to `0` and try again. If only some games stutter or look wrong, follow [Set an environment variable](#env) to set `ANDROID_EMU_ASG_AWAKE_SPIN_US` to `0` and try again. If nothing helps, undo your changes and [export logs](#logs). Say whether all of Android is slow or just one game. For crashes in one title, see [game crashes](#arm64-game).
+
+## The emulator window is black in OBS {#obs}
+
+**What you see** The emulator looks fine, but OBS shows only its title bar and a black Android picture.
+
+**What to do**
+
+1. In **Sources** in OBS, double-click the **Window Capture** source for the emulator.
+2. Change **Capture Method** from **Automatic** to **Modern (WGC)**. OBS 32 and earlier call it **Windows 10 (1903 and up)**.
+3. Click **OK** and check that the picture appears.
+
+**Still stuck?** For other recorders, or if it’s still black, see [Recording the window](./window#record).
 
 ## The instance is running but there’s no window {#window}
 
