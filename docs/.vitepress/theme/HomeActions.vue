@@ -1,24 +1,19 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
 import { VPButton } from 'vitepress/theme'
 import DownloadButton from './DownloadButton.vue'
-import { detectPlatform } from './download'
-import type { Platform } from './platforms'
+import { detectGuide } from './download'
 
 const { lang } = useData()
 const zh = computed(() => lang.value.startsWith('zh'))
-const recommended = shallowRef<Platform>()
+const guide = ref('/guide/#quick-start')
 
-// 仅根据平台选择「快速上手」的目标页面。
-onMounted(async () => {
-  recommended.value = await detectPlatform()
+onMounted(() => {
+  guide.value = detectGuide() ?? guide.value
 })
 
-const quickStart = computed(() => {
-  const guide = recommended.value?.guide ?? '/guide/#quick-start'
-  return (zh.value ? '' : '/en') + guide
-})
+const quickStart = computed(() => (zh.value ? '' : '/en') + guide.value)
 </script>
 
 <template>

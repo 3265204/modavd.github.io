@@ -29,8 +29,8 @@ function platformName(platform: Platform) {
 }
 
 const platformHint = computed(() => zh.value
-  ? '请选择要安装 ModAVD 的电脑系统和架构。'
-  : 'Choose the system and architecture of the computer you want to use.'
+  ? '请选择要安装 ModAVD 的电脑平台。Windows 和 Linux 整包仅支持 x64，不支持 ARM64。'
+  : 'Choose the target platform. The Windows and Linux packages require an x64 processor and do not support ARM64.'
 )
 
 const switchInfo = computed(() => {
@@ -187,8 +187,9 @@ onMounted(() => {
     // 未识别到平台时直接让用户选，同一弹窗内不重复确认。
     needsSwitchConfirmation.value = !!detected
 
-    if (value === '#switch-platform') requestSwitch()
-    else dialog.value?.showModal()
+    if (value === '#switch-platform') return requestSwitch()
+    pickerOpen.value = !detected
+    dialog.value?.showModal()
   }, { immediate: true })
 })
 
